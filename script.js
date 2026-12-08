@@ -12,6 +12,10 @@ const WELCOME_MESSAGE = "Hey! Send me a calculation or ask about a math idea, an
 let lastExpression = "";
 let messages = [];
 
+function scrollDisplayToEnd() {
+  display.scrollLeft = display.scrollWidth;
+}
+
 function loadSavedState() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -305,6 +309,7 @@ function useCalculatorButton(button) {
       : display.value + value;
     calculatorHelp.textContent = "Use +, −, ×, ÷ and brackets.";
   }
+  scrollDisplayToEnd();
   saveState();
 }
 
@@ -357,6 +362,7 @@ if (savedState) {
   lastExpression = savedState.lastExpression;
   messages = savedState.messages;
 }
+scrollDisplayToEnd();
 if (messages.length === 0) {
   messages = [{
     role: "assistant",
