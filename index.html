@@ -3,18 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My App</title>
+  <meta name="theme-color" content="#f3f7ff">
+  <title>Calc but Better</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>My App</h1>
-    <p class="tagline">Built at the Computhink AI Coding Camp.</p>
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div>
+        <p class="eyebrow">YOUR MATH SIDEKICK</p>
+        <h1>Calc but Better</h1>
+        <p class="tagline">Work it out, then ask why.</p>
+      </div>
+    </header>
 
-    <!-- Your app goes here. Build it one Must at a time with Copilot. -->
+    <div class="workspace">
+      <section class="panel calculator-panel" aria-labelledby="calculator-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LET'S FIGURE IT OUT</p>
+            <h2 id="calculator-title">Calculator</h2>
+          </div>
+          <span class="panel-icon" aria-hidden="true">123</span>
+        </div>
+
+        <label class="sr-only" for="calculator-display">Calculator expression</label>
+        <input id="calculator-display" class="calculator-display" type="text"
+               value="0" inputmode="decimal" autocomplete="off" spellcheck="false"
+               aria-describedby="calculator-help">
+        <p id="calculator-help" class="calculator-help" aria-live="polite">
+          Use +, −, ×, ÷ and brackets.
+        </p>
+
+        <div class="keypad" aria-label="Calculator buttons">
+          <button class="key key-utility" type="button" data-action="clear">AC</button>
+          <button class="key key-utility" type="button" data-action="backspace" aria-label="Delete last character">⌫</button>
+          <button class="key key-operator" type="button" data-value="(">(</button>
+          <button class="key key-operator" type="button" data-value=")">)</button>
+          <button class="key" type="button" data-value="7">7</button>
+          <button class="key" type="button" data-value="8">8</button>
+          <button class="key" type="button" data-value="9">9</button>
+          <button class="key key-operator" type="button" data-value="÷" aria-label="Divide">÷</button>
+          <button class="key" type="button" data-value="4">4</button>
+          <button class="key" type="button" data-value="5">5</button>
+          <button class="key" type="button" data-value="6">6</button>
+          <button class="key key-operator" type="button" data-value="×" aria-label="Multiply">×</button>
+          <button class="key" type="button" data-value="1">1</button>
+          <button class="key" type="button" data-value="2">2</button>
+          <button class="key" type="button" data-value="3">3</button>
+          <button class="key key-operator" type="button" data-value="−" aria-label="Subtract">−</button>
+          <button class="key key-zero" type="button" data-value="0">0</button>
+          <button class="key" type="button" data-value=".">.</button>
+          <button class="key key-operator" type="button" data-value="+" aria-label="Add">+</button>
+          <button class="key key-equals" type="button" data-action="equals" aria-label="Equals">=</button>
+        </div>
+        <button class="explain-button" id="explain-button" type="button">
+          Explain this calculation <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <section class="panel chat-panel" aria-labelledby="chat-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">NO QUESTION IS TOO SMALL</p>
+            <h2 id="chat-title">Math chat</h2>
+          </div>
+          <span class="online-indicator"><span></span> Ready to help</span>
+        </div>
+
+        <div id="chat-messages" class="chat-messages" role="log"
+             aria-label="Math chat messages" aria-live="polite" aria-relevant="additions">
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <label class="sr-only" for="chat-input">Ask a math question</label>
+          <input id="chat-input" type="text" maxlength="240" autocomplete="off"
+                 placeholder="Ask a math question..." required>
+          <button class="clear-chat-button" id="clear-chat-button" type="button">Clear</button>
+          <button type="submit" aria-label="Send message">Send</button>
+        </form>
+        <p class="privacy-note"><span aria-hidden="true">🔒</span> Your chat stays on this device.</p>
+      </section>
+    </div>
   </main>
-
   <script src="script.js"></script>
 </body>
 </html>
