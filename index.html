@@ -34,7 +34,7 @@
                   inputmode="decimal" autocomplete="off" spellcheck="false"
                   aria-describedby="calculator-help">0</textarea>
         <p id="calculator-help" class="calculator-help" aria-live="polite">
-          Use +, −, ×, ÷ and brackets.
+          Use +, −, ×, ÷, %, decimals, fractions, or check formulas 1–10.
         </p>
 
         <div class="keypad" aria-label="Calculator buttons">
@@ -57,6 +57,7 @@
           <button class="key key-zero" type="button" data-value="0">0</button>
           <button class="key" type="button" data-value=".">.</button>
           <button class="key key-operator" type="button" data-value="+" aria-label="Add">+</button>
+          <button class="key key-operator key-percent" type="button" data-value="%" aria-label="Percent">%</button>
           <button class="key key-equals" type="button" data-action="equals" aria-label="Equals">=</button>
         </div>
         <button class="explain-button" id="explain-button" type="button">

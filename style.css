@@ -211,7 +211,14 @@ h1 {
   grid-column: span 2;
 }
 
+.key-percent {
+  grid-column: 3;
+  grid-row: 6;
+}
+
 .key-equals {
+  grid-column: 4;
+  grid-row: 6;
   border-color: #5368ea;
   background: #5368ea;
   color: #fff;
