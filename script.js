@@ -10,7 +10,7 @@ const backgroundSelect = document.querySelector("#background-select");
 const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 const MAX_MESSAGES = 100;
 const WELCOME_MESSAGE = "Hey! Send me a calculation or ask about a math idea, and we'll figure it out together.";
-const CALCULATOR_HELP = "Use numbers, letters, powers, √, and formulas 1–22.";
+const CALCULATOR_HELP = "Use symbols or words like plus, times, divided by, and squared.";
 const BACKGROUND_THEMES = {
   red: {
     background: "#813e3f",
@@ -171,6 +171,45 @@ function saveState() {
     console.error("Could not save calculator data:", error);
     calculatorHelp.textContent = "Could not save on this device. Check your browser's storage settings.";
   }
+}
+
+function normalizeMathWords(expression) {
+  return expression
+    .replace(/\b(?:sum|addition)\s+of\s+([a-z]|\d+(?:\.\d+)?)\s+and\s+([a-z]|\d+(?:\.\d+)?)/gi, "$1 + $2")
+    .replace(/\b(?:difference|subtraction)\s+between\s+([a-z]|\d+(?:\.\d+)?)\s+and\s+([a-z]|\d+(?:\.\d+)?)/gi, "$1 − $2")
+    .replace(/\bproduct\s+of\s+([a-z]|\d+(?:\.\d+)?)\s+and\s+([a-z]|\d+(?:\.\d+)?)/gi, "$1 × $2")
+    .replace(/\bquotient\s+of\s+([a-z]|\d+(?:\.\d+)?)\s+by\s+([a-z]|\d+(?:\.\d+)?)/gi, "$1 ÷ $2")
+    .replace(/\b(?:the\s+)?(\d+)(?:st|nd|rd|th)\s+root\s+of\s+([a-z]|\d+(?:\.\d+)?)/gi, "√[$1]$2")
+    .replace(/\broot\s+(\d+)\s+of\s+([a-z]|\d+(?:\.\d+)?)/gi, "√[$1]$2")
+    .replace(/\b(?:the\s+)?(?:square\s*root|sqaure\s*root)\s+(?:of\s+)?(\([^()]*\)|[a-z]|\d+(?:\.\d+)?)(?![a-z\d.])/gi, "√($1)")
+    .replace(/\b(?:sqrt|squareroot|root)\s+(?:of\s+)?(\([^()]*\)|[a-z]|\d+(?:\.\d+)?)(?![a-z\d.])/gi, "√($1)")
+    .replace(/\b(?:the\s+)?square(?:\s+of)?\s+(\([^()]*\)|[a-z]|\d+(?:\.\d+)?)(?![a-z\d.])/gi, "($1)^2")
+    .replace(/\b(squared|sqaured|to the second power)\b/gi, "^2")
+    .replace(/\b(\([^()]*\)|[a-z]|\d+(?:\.\d+)?)(?![a-z\d.])\s+square\b/gi, "($1)^2")
+    .replace(/\b(?:cubed|to the third power)\b/gi, "^3")
+    .replace(/\b(?:raised to the power of|to the power of|to power of)\b/gi, "^")
+    .replace(/\b(?:multiplied by|multipled by|multiply by|product of|times|multiplied|multiply|multiplication|multiplying)\b/gi, "×")
+    .replace(/\b(?:divided by|divide by|division by|divison by|quotient of|divided|divide|division|divison|over|dividing)\b/gi, "÷")
+    .replace(/\b(?:added to|add to|plus|pluss|addition|add|added|adding)\b/gi, "+")
+    .replace(/\b(?:subtracted by|subtract by|minus|substracted|substract|subtraction|subtract|subtracted|less)\b/gi, "−")
+    .replace(/\b(?:is equal to|are equal to|equal to|equals to|same as|equals|equal|is)\b/gi, "=");
+}
+
+function extractMathExpression(text) {
+  const withoutPrompt = text.trim()
+    .replace(/^(?:(?:what(?:\s+is|'s|\s+does)|how much is|please|can you|could you|calculate|evaluate|solve|work out|compute)\s+)+/i, "")
+    .replace(/[?!.,;:]+$/, "");
+  const expression = normalizeMathWords(withoutPrompt).trim();
+  const operands = expression.match(/(?:\d+(?:\.\d*)?|\.\d+|[a-z]|\))/gi) || [];
+  if (
+    !/[+−\-×÷*/%^√=]/.test(expression)
+    || !/^[\da-z\s.+−\-×÷*/()%^√=]+$/i.test(expression)
+    || /\b[a-z]{2,}\b/i.test(expression)
+    || operands.length < 2
+  ) {
+    return null;
+  }
+  return expression;
 }
 
 function tokenize(expression) {
@@ -1084,6 +1123,7 @@ function addMessage(role, text) {
 }
 
 function describeCalculation(expression) {
+  expression = normalizeMathWords(expression);
   if (/[a-z=]/i.test(expression)) {
     const match = matchAlgebraFormula(expression);
     if (match) return explainMatchedFormula(match);
@@ -1160,17 +1200,27 @@ function explainFormulaNumber(number) {
 
 function answerQuestion(question) {
   const text = question.toLowerCase();
-  const conditionalFormulaMatch = findConditionalFormulaInText(question);
+  const mathText = normalizeMathWords(question);
+  const conditionalFormulaMatch = findConditionalFormulaInText(mathText);
   if (conditionalFormulaMatch) return explainMatchedFormula(conditionalFormulaMatch);
 
-  const directFormulaMatch = matchAlgebraFormula(question);
+  const directFormulaMatch = matchAlgebraFormula(mathText);
   if (directFormulaMatch) return explainMatchedFormula(directFormulaMatch);
 
-  const formulaMatch = findAlgebraFormulaInText(question);
+  const formulaMatch = findAlgebraFormulaInText(mathText);
   if (formulaMatch) return explainMatchedFormula(formulaMatch);
 
-  const formulaSideMatch = matchAlgebraFormulaSide(question);
+  const formulaSideMatch = matchAlgebraFormulaSide(mathText);
   if (formulaSideMatch) return completeMatchedFormula(formulaSideMatch);
+
+  const mathExpression = extractMathExpression(question);
+  if (mathExpression) {
+    try {
+      return describeCalculation(mathExpression);
+    } catch (error) {
+      return error.message;
+    }
+  }
 
   const formulaNumber = text.match(/\b(?:formula|identity)\s*(?:number\s*)?(\d{1,2})\b/);
   if (formulaNumber) return explainFormulaNumber(formulaNumber[1]);
@@ -1185,6 +1235,12 @@ function answerQuestion(question) {
   }
   if (/\b(percent|percentage)\b/.test(text)) {
     return "Percent means “out of 100.” So 25% means 25 out of 100, which is the same as 25/100 or 1/4.";
+  }
+  if (/\b(square root|squareroot|sqrt|root)\b/.test(text)) {
+    return "Tell me the number you want the square root of, and I'll calculate it.";
+  }
+  if (/\b(square|squared|squaring)\b/.test(text)) {
+    return "Tell me the number you want to square, and I'll calculate it.";
   }
   if (/\b(order of operations|bodmas|pemdas)\b/.test(text)) {
     return "Use brackets first. Then do multiplication and division from left to right. Last, do addition and subtraction from left to right. For example, in 2 + 3 × 4, multiply 3 × 4 first, then add 2.";
@@ -1246,11 +1302,12 @@ function useCalculatorButton(button) {
     lastExpression = "";
     calculatorHelp.textContent = CALCULATOR_HELP;
   } else if (action === "equals") {
-    const expression = display.value;
+    const expression = normalizeMathWords(display.value);
     if (/[a-z=]/i.test(expression)) {
       const match = matchAlgebraFormula(expression) || matchAlgebraFormulaSide(expression);
       if (match) {
         lastExpression = expression;
+        display.value = expression;
         calculatorHelp.textContent = `Recognized: ${formatMatchedFormula(match)}. Tap “Explain this calculation” to learn why.`;
       } else {
         calculatorHelp.textContent = "I can recognize formulas 1–22. Type one or both sides of a formula.";
