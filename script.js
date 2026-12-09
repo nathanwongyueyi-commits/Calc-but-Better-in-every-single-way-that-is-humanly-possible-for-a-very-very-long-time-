@@ -77,7 +77,7 @@ const BACKGROUND_THEMES = {
     themeColor: "#252a27"
   },
   gold: {
-    background: "#8d702e",
+    background: "radial-gradient(circle at 18% 34%, rgba(255, 239, 176, 0.9) 0 1px, transparent 2px), radial-gradient(circle at 76% 22%, rgba(255, 239, 176, 0.75) 0 1px, transparent 2px), radial-gradient(circle at 87% 73%, rgba(255, 239, 176, 0.8) 0 1px, transparent 2px), linear-gradient(120deg, #73591f, #886b2b 28%, #775d23 55%, #8a6d2d 78%, #72581f)",
     highlight: "rgba(243, 212, 128, 0.22)",
     foreground: "#fffefa",
     muted: "#fffefa",
@@ -85,7 +85,7 @@ const BACKGROUND_THEMES = {
     themeColor: "#8d702e"
   },
   silver: {
-    background: "#bfc6c3",
+    background: "radial-gradient(circle at 18% 34%, rgba(255, 255, 255, 0.95) 0 1px, transparent 2px), radial-gradient(circle at 76% 22%, rgba(255, 255, 255, 0.85) 0 1px, transparent 2px), radial-gradient(circle at 87% 73%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px), linear-gradient(120deg, #aeb8b3, #d0d6d2 28%, #b6bfba 55%, #d2d8d4 78%, #aeb8b3)",
     highlight: "rgba(255, 255, 255, 0.5)",
     foreground: "#293632",
     muted: "#45544e",
@@ -93,7 +93,7 @@ const BACKGROUND_THEMES = {
     themeColor: "#bfc6c3"
   },
   bronze: {
-    background: "#79563d",
+    background: "radial-gradient(circle at 18% 34%, rgba(255, 218, 172, 0.9) 0 1px, transparent 2px), radial-gradient(circle at 76% 22%, rgba(255, 218, 172, 0.75) 0 1px, transparent 2px), radial-gradient(circle at 87% 73%, rgba(255, 218, 172, 0.8) 0 1px, transparent 2px), linear-gradient(120deg, #68482f, #805a3b 28%, #704d34 55%, #825d3e 78%, #67472f)",
     highlight: "rgba(220, 174, 125, 0.22)",
     foreground: "#fff8f1",
     muted: "#edddce",
