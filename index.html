@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f3f7ff">
+  <meta name="theme-color" content="#244c3c">
   <title>Calc but Better</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <main>
@@ -17,6 +17,23 @@
         <h1>Calc but Better</h1>
         <p class="tagline">Work it out, then ask why.</p>
       </div>
+      <label class="background-control" for="background-select">
+        Background
+        <select id="background-select">
+          <option value="red">Red</option>
+          <option value="orange">Orange</option>
+          <option value="yellow">Yellow</option>
+          <option value="green" selected>Green</option>
+          <option value="blue">Blue</option>
+          <option value="indigo">Indigo</option>
+          <option value="violet">Violet</option>
+          <option value="black">Black</option>
+          <option value="gold">Gold</option>
+          <option value="silver">Silver</option>
+          <option value="bronze">Bronze</option>
+          <option value="rainbow">Rainbow</option>
+        </select>
+      </label>
     </header>
 
     <div class="workspace">
@@ -34,7 +51,7 @@
                   inputmode="decimal" autocomplete="off" spellcheck="false"
                   aria-describedby="calculator-help">0</textarea>
         <p id="calculator-help" class="calculator-help" aria-live="polite">
-          Use +, −, ×, ÷, %, decimals, fractions, or check formulas 1–10.
+          Use numbers, letters, powers, √, and formulas 1–22.
         </p>
 
         <div class="keypad" aria-label="Calculator buttons">
@@ -59,6 +76,22 @@
           <button class="key key-operator" type="button" data-value="+" aria-label="Add">+</button>
           <button class="key key-operator key-percent" type="button" data-value="%" aria-label="Percent">%</button>
           <button class="key key-equals" type="button" data-action="equals" aria-label="Equals">=</button>
+        </div>
+        <div class="algebra-keypad" aria-label="Letters and powers">
+          <button class="key" type="button" data-value="a">a</button>
+          <button class="key" type="button" data-value="b">b</button>
+          <button class="key" type="button" data-value="c">c</button>
+          <button class="key" type="button" data-value="d">d</button>
+          <button class="key" type="button" data-value="e">e</button>
+          <button class="key" type="button" data-value="f">f</button>
+          <button class="key" type="button" data-value="g">g</button>
+          <button class="key" type="button" data-value="x">x</button>
+          <button class="key" type="button" data-value="y">y</button>
+          <button class="key" type="button" data-value="z">z</button>
+          <button class="key key-operator" type="button" data-value="^" aria-label="Power; type the exponent">xⁿ</button>
+          <button class="key key-operator" type="button" data-value="^2" aria-label="Square">x²</button>
+          <button class="key key-operator" type="button" data-value="^3" aria-label="Cube">x³</button>
+          <button class="key key-operator" type="button" data-action="sqrt" aria-label="Square root">√</button>
         </div>
         <button class="explain-button" id="explain-button" type="button">
           Explain this calculation <span aria-hidden="true">→</span>
@@ -89,6 +122,6 @@
       </section>
     </div>
   </main>
-  <script src="script.js"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
